@@ -373,6 +373,18 @@ NCBI accessions will be added when the data are released.
 - Tandem arrays (satellites and rDNA) may be collapsed.
 - Contaminant screening could not assess satellite DNA.
 
+## Permits
+
+Both documents refer to the project *Uruçu Capixaba: uma estratégia multidisciplinar para conservar a abelha do Espírito
+Santo* and are official records in Portuguese.
+
+| Document | Number | Date | Holder / user |
+|---|---|---|---|
+| ICMBio/SISBIO authorization for scientific activities | [90541-1](permits/SISBIO_90541-1_redacted.pdf) | issued 25 Sep 2023 | Denilce Meneses Lopes, Universidade Federal de Viçosa |
+| SisGen registration of access to genetic heritage (Law 13,123/2015) | [A2DDFCA](permits/SisGen_A2DDFCA.pdf) | registered 13 Sep 2026 | Universidade Federal de Viçosa |
+
+Personal tax numbers (CPF) and the authentication code are blacked out in the SISBIO copy.
+
 ## Repository layout
 
 ```
@@ -381,12 +393,13 @@ docs/        interactive functional annotation page
 results/     BUSCO summaries, repeat table, mitogenome gene table, functional counts
 figures/     figures used on this page
 photos/      photos of the species
+permits/     collection authorization and genetic heritage registration
 ```
 
 ## Reusing the scripts
 
-They are a record of the analyses run on one shared server, not a packaged pipeline. Paths are hard-coded, comments are
-mostly in Portuguese, and the software (conda environments, containers, databases) must be installed separately.
+They are a record of the analyses run on one shared server, not a packaged pipeline. Paths are hard-coded, some data folder
+and file names are in Portuguese, and the software (conda environments, containers, databases) must be installed separately.
 Sequence files, including the satellite consensus sequences and the repeat library that some scripts read, are not
 stored here. SignalP and Phobius require their own licences.
 
