@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 04_fix_colors_and_server.sh
-# 1) Separa satelites em DUAS tracks: McapSat01 (azul) e McapSat02 (rosa).
-# 2) Reescreve config.json com as cores corretas.
-# 3) Testa integridade bgzf da referencia e troca serve.sh por servidor com HTTP Range.
-# 4) Espia o formato do InterProScan/eggNOG para a integracao funcional (proximo passo).
-# Nao toca em arquivos de origem.
+# 1) Splits satellites into TWO tracks: McapSat01 (blue) and McapSat02 (pink).
+# 2) Rewrites config.json with the correct colours.
+# 3) Tests the bgzf integrity of the reference and replaces serve.sh with an HTTP Range server.
+# 4) Peeks at the InterProScan/eggNOG format for the functional integration (next step).
+# Does not touch source files.
 
 set -uo pipefail
 PROJ="$HOME/projetos/asf/capixaba"
@@ -20,12 +20,12 @@ log(){ echo -e "$*" | tee -a "$LOG"; }
 hr(){  log "------------------------------------------------------------"; }
 
 for t in bgzip tabix sort awk grep zcat python3; do
-  command -v "$t" >/dev/null 2>&1 || { echo "FALTA: $t"; exit 1; }
+  command -v "$t" >/dev/null 2>&1 || { echo "MISSING: $t"; exit 1; }
 done
-[[ -f "$SAT_SRC" ]] || { echo "NAO ENCONTREI: $SAT_SRC"; exit 1; }
+[[ -f "$SAT_SRC" ]] || { echo "NOT FOUND: $SAT_SRC"; exit 1; }
 
 # ---------- 1. split McapSat01 / McapSat02 ----------
-log "[1] Separando McapSat01 (azul) e McapSat02 (rosa)"
+log "[1] Splitting McapSat01 (blue) and McapSat02 (pink)"
 T1=$(mktemp); T2=$(mktemp)
 awk -v T1="$T1" -v T2="$T2" 'BEGIN{FS=OFS="\t"}
   /^#/{next} NF<9{next}
@@ -43,11 +43,11 @@ pack(){ local tmp="$1" out="$2" label="$3"
 pack "$T1" "$JB/tracks/satellites/Mcapixaba_McapSat01.sorted.gff3.gz" "McapSat01"
 pack "$T2" "$JB/tracks/satellites/Mcapixaba_McapSat02.sorted.gff3.gz" "McapSat02"
 rm -f "$T1" "$T2"
-rm -f "$JB/tracks/satellites/Mcapixaba_McapSat.sorted.gff3.gz"{,.tbi}   # remove a combinada
+rm -f "$JB/tracks/satellites/Mcapixaba_McapSat.sorted.gff3.gz"{,.tbi}   # remove the combined one
 hr
 
 # ---------- 2. config.json ----------
-log "[2] Reescrevendo config.json"
+log "[2] Rewriting config.json"
 cat > "$JB/config.json" <<'JSON'
 {
   "assemblies": [
@@ -136,20 +136,20 @@ cat > "$JB/config.json" <<'JSON'
   ]
 }
 JSON
-python3 -m json.tool "$JB/config.json" >/dev/null && log "  config.json valido" || { log "  >>> INVALIDO"; exit 1; }
+python3 -m json.tool "$JB/config.json" >/dev/null && log "  config.json valid" || { log "  >>> INVALID"; exit 1; }
 hr
 
-# ---------- 3. integridade bgzf + servidor com Range ----------
-log "[3] Referencia: teste bgzf + servidor com Range"
+# ---------- 3. bgzf integrity + Range server ----------
+log "[3] Reference: bgzf test + Range server"
 if bgzip -t "$JB/Mcapixaba_final_genome.fasta.gz" 2>>"$LOG"; then
-  log "  bgzf OK -> o erro era o servidor (http.server ignora Range). Corrigido abaixo."
+  log "  bgzf OK -> the error was the server (http.server ignores Range). Fixed below."
 else
-  log "  >>> bgzf CORROMPIDO -> regenerar: bgzip -r $JB/Mcapixaba_final_genome.fasta.gz"
+  log "  >>> bgzf CORRUPTED -> regenerate: bgzip -r $JB/Mcapixaba_final_genome.fasta.gz"
 fi
 
 cat > "$PORTAL/serve_range.py" <<'PY'
 #!/usr/bin/env python3
-# Servidor estatico com suporte a HTTP Range (single range) — necessario p/ JBrowse/bgzf.
+# Static server with HTTP Range support (single range) — needed for JBrowse/bgzf.
 import http.server, os, re, sys
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8088
 class H(http.server.SimpleHTTPRequestHandler):
@@ -192,26 +192,26 @@ cat > "$PORTAL/serve.sh" <<SERVE
 cd "$JB" && python3 "$PORTAL/serve_range.py" 8088
 SERVE
 chmod +x "$PORTAL/serve.sh"
-log "  serve.sh agora usa serve_range.py (Range habilitado)."
+log "  serve.sh now uses serve_range.py (Range enabled)."
 hr
 
-# ---------- 4. probe: formato InterProScan / eggNOG (para a integracao) ----------
-log "[4] PROBE anotacao funcional (para escrever a integracao)"
+# ---------- 4. probe: InterProScan / eggNOG format (for the integration) ----------
+log "[4] PROBE functional annotation (to write the integration)"
 if [[ -f "$IPS_TSV" ]]; then
   log "  InterProScan tsv: $IPS_TSV"
-  log "  n colunas (linha 1): $(awk -F'\t' 'NR==1{print NF; exit}' "$IPS_TSV")"
-  log "  3 primeiras linhas:"; head -3 "$IPS_TSV" | sed 's/^/    /' | tee -a "$LOG"
-  # IPS query IDs batem com o proteoma longest?
+  log "  n columns (line 1): $(awk -F'\t' 'NR==1{print NF; exit}' "$IPS_TSV")"
+  log "  first 3 lines:"; head -3 "$IPS_TSV" | sed 's/^/    /' | tee -a "$LOG"
+  # do IPS query IDs match the longest proteome?
   cut -f1 "$IPS_TSV" | sort -u > /tmp/ips.ids
   grep '^>' "$PROT_LONG" | sed 's/^>//; s/[[:space:]].*//' | sort -u > /tmp/long.ids
-  log "  IPS IDs que batem com mcap_proteins_longest: $(comm -12 /tmp/ips.ids /tmp/long.ids | wc -l) (de $(wc -l < /tmp/ips.ids) no IPS)"
+  log "  IPS IDs matching mcap_proteins_longest: $(comm -12 /tmp/ips.ids /tmp/long.ids | wc -l) (of $(wc -l < /tmp/ips.ids) in IPS)"
 else
-  log "  >>> IPS tsv nao encontrado em $IPS_TSV"
+  log "  >>> IPS tsv not found at $IPS_TSV"
 fi
 if [[ -f "$EGGNOG" ]]; then
-  log "  eggNOG: confirmando que -P1 (representante) existe no arquivo (all-isoform):"
-  grep -v '^#' "$EGGNOG" | cut -f1 | grep -c 'P1$' | sed 's/^/    P1 (aprox representantes): /' | tee -a "$LOG" || true
+  log "  eggNOG: confirming that -P1 (representative) exists in the (all-isoform) file:"
+  grep -v '^#' "$EGGNOG" | cut -f1 | grep -c 'P1$' | sed 's/^/    P1 (approx. representatives): /' | tee -a "$LOG" || true
 fi
 hr
-log "FIM. Reinicie o serve.sh e recarregue o navegador."
+log "DONE. Restart serve.sh and reload the browser."
 log "Log: $LOG"

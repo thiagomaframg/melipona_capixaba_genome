@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # 05_integrate_functional.py
-# Integra a anotacao estrutural EGAPx com eggNOG-mapper e InterProScan, por gene.
-# - Normaliza IDs (remove prefixo gnl|WGS:ZZZZ|).
-# - eggNOG lido pelo cabeçalho (#query...). InterProScan lido por posicao, com
-#   deteccao do numero de colunas e relatorio do esquema (nao adivinha em silencio).
-# - Ausente = campo vazio. Nao inventa valores.
-# Saidas em portal_mcapixaba_final/data_processed/.
+# Integrates the EGAPx structural annotation with eggNOG-mapper and InterProScan, per gene.
+# - Normalizes IDs (removes the gnl|WGS:ZZZZ| prefix).
+# - eggNOG read by its header (#query...). InterProScan read by position, with
+#   detection of the number of columns and a schema report (no silent guessing).
+# - Absent = empty field. No values are made up.
+# Outputs in portal_mcapixaba_final/data_processed/.
 import os, re, json, csv, sys
 from collections import defaultdict
 
@@ -21,7 +21,7 @@ SUMD = f"{PROJ}/portal_mcapixaba_final/data_processed/summary_tables"
 os.makedirs(OUT, exist_ok=True); os.makedirs(SUMD, exist_ok=True)
 
 for p in (GENE_GFF, EGGNOG, IPS_TSV, PROT_LONG):
-    if not os.path.isfile(p): sys.exit(f"NAO ENCONTREI: {p}")
+    if not os.path.isfile(p): sys.exit(f"NOT FOUND: {p}")
 
 def strip_prefix(x):
     x = x.strip()
@@ -36,7 +36,7 @@ def attrs(c9):
 
 def gid_from(x): return re.sub(r'^gene-', '', x)
 
-# ---------- 1. GFF: genes, biotipos, coords, produtos, ncRNAs ----------
+# ---------- 1. GFF: genes, biotypes, coords, products, ncRNAs ----------
 genes, gene_product, ncrnas = {}, {}, []
 NC_TYPES = ("rRNA","tRNA","snRNA","snoRNA","scaRNA","lncRNA","ncRNA","pseudogenic_rRNA","transcript")
 with open(GENE_GFF) as fh:
@@ -62,7 +62,7 @@ with open(GENE_GFF) as fh:
                            "product": A.get("product", ""), "description": A.get("description", ""),
                            "anticodon": A.get("anticodon", "")})
 
-# ---------- 2. proteinas representantes -> gene ----------
+# ---------- 2. representative proteins -> gene ----------
 gene2rep = {}
 with open(PROT_LONG) as fh:
     for line in fh:
@@ -70,7 +70,7 @@ with open(PROT_LONG) as fh:
             pid = strip_prefix(line[1:].split()[0])
             gene2rep[re.sub(r'-P\d+$', '', pid)] = pid
 
-# ---------- 3. eggNOG (por cabecalho) ----------
+# ---------- 3. eggNOG (by header) ----------
 egg = {}
 with open(EGGNOG) as fh:
     header = None
@@ -84,7 +84,7 @@ with open(EGGNOG) as fh:
         row = dict(zip(header, f))
         egg[strip_prefix(row["query"])] = row
 
-# ---------- 4. InterProScan (posicional, com deteccao de esquema) ----------
+# ---------- 4. InterProScan (positional, with schema detection) ----------
 ips = defaultdict(lambda: {"interpro": {}, "pfam": set(), "go": set(),
                            "path": set(), "signalp": False, "phobius": False})
 ncol, analyses = None, defaultdict(int)
@@ -109,14 +109,14 @@ with open(IPS_TSV) as fh:
         if len(f) > 14 and f[14] and f[14] != "-":
             ips[pid]["path"].add(f[14])
 
-print(f"[IPS] colunas detectadas: {ncol}  (GO={'sim' if (ncol or 0)>13 else 'nao'}, "
-      f"pathways={'sim' if (ncol or 0)>14 else 'nao'})")
-print("[IPS] analises encontradas:", ", ".join(f"{k}({v})" for k, v in sorted(analyses.items())))
+print(f"[IPS] columns detected: {ncol}  (GO={'yes' if (ncol or 0)>13 else 'no'}, "
+      f"pathways={'yes' if (ncol or 0)>14 else 'no'})")
+print("[IPS] analyses found:", ", ".join(f"{k}({v})" for k, v in sorted(analyses.items())))
 
 def J(x): return "|".join(sorted(x)) if isinstance(x, (set, list)) else (x or "")
 def clean(x): return "" if x in ("-", None) else x
 
-# ---------- 5. tabela por gene ----------
+# ---------- 5. table per gene ----------
 by_gene_cols = ["gene_id","seqid","start","end","strand","biotype","gene_symbol","product",
                 "rep_protein","interpro","pfam","go","kegg_ko","kegg_pathway","cog_category",
                 "eggnog_desc","eggnog_ogs","ec","cazy","reactome_ips","signalp","phobius"]
@@ -156,7 +156,7 @@ with open(f"{OUT}/Mcapixaba_ncrnas.tsv", "w", newline="") as out:
         w.writerow([n["rna_id"], n["gene_id"], n["type"], n["seqid"], n["start"], n["end"],
                     n["strand"], n["product"] or n["description"], n["anticodon"]])
 
-# ---------- 7. tabela de busca unificada (genes + ncRNAs) ----------
+# ---------- 7. unified search table (genes + ncRNAs) ----------
 with open(f"{OUT}/Mcapixaba_gene_search_table.tsv", "w", newline="") as out:
     w = csv.writer(out, delimiter="\t")
     w.writerow(["record_id","kind","display","seqid","start","end","strand","biotype","product","searchable"])
@@ -175,11 +175,11 @@ with open(f"{OUT}/Mcapixaba_gene_search_table.tsv", "w", newline="") as out:
                     n["strand"], n["type"], n["product"] or n["description"],
                     " ".join(filter(None, [n["rna_id"], n["type"], n["product"]]))]); nrec += 1
 
-# ---------- 8. resumo ----------
+# ---------- 8. summary ----------
 summary = dict(stats); summary["ncrna_transcripts"] = len(ncrnas)
 summary["search_records"] = nrec; summary["ips_columns"] = ncol
 with open(f"{SUMD}/Mcapixaba_portal_summary.json", "w") as out:
     json.dump(summary, out, indent=2)
-print("\nResumo:")
+print("\nSummary:")
 for k, v in summary.items(): print(f"  {k:20s} {v}")
-print(f"\nSaidas em: {OUT}")
+print(f"\nOutputs in: {OUT}")

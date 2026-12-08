@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 16_link_ids.py — reescreve assets/app.js: busca + ficha de gene com IDs linkados
-# aos respectivos bancos (Pfam/InterPro/GO/KEGG/EC/CAZy). Nao toca em outras paginas.
+# 16_link_ids.py — rewrites assets/app.js: search + gene page with IDs linked
+# to their databases (Pfam/InterPro/GO/KEGG/EC/CAZy). Does not touch other pages.
 import os
 PORTAL = os.path.expanduser("~/projetos/asf/capixaba/portal_mcapixaba_final")
 
@@ -68,4 +68,4 @@ async function loadGene(){
 document.addEventListener('DOMContentLoaded',function(){runSearch();loadGene();});
 """
 open(f"{PORTAL}/assets/app.js","w").write(JS)
-print("assets/app.js reescrito (IDs linkados na ficha de gene).")
+print("assets/app.js rewritten (linked IDs on the gene page).")

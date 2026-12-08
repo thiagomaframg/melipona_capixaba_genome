@@ -1,25 +1,26 @@
-# Índice dos scripts
+# Script index
 
-Os scripts estão agrupados por etapa. Várias pastas trazem também testes e versões anteriores que não entraram no
-resultado final. Os caminhos apontam para `~/projetos/asf/capixaba/` no servidor original.
+Scripts are grouped by step. Several folders also hold tests and earlier versions that did not make it into the final
+result. Paths point to the project folder on the original server (`~/projetos/asf/capixaba/`); folder and data file
+names inside those paths are kept as they exist there.
 
-| Pasta | Conteúdo |
+| Folder | Contents |
 |---|---|
-| `montagem/size_estimation/` | histograma de k-mers e GenomeScope2 |
-| `montagem/hifiasm_run9/` | **versão final dos contigs**: purge_dups com filtro de satélite (`purge_dups_run_v2/filter_sat_paf.py`) e Merqury |
-| `montagem/hic_scaffold/`, `montagem/run_haphic.sh` | scaffolding com Hi-C: **HapHiC** (usado na versão final); YaHS, ALLHiC e 3D-DNA foram testes |
-| `sintenia/` | curadoria guiada por sintenia (`01_*` a `10_*`), rDNA (`11_*`, `13_*`) e figuras de sintenia (`vs_mquadri_genebased/`) |
-| `anotacao/repeats/` | RepeatModeler/RepeatMasker em duas passagens, TRF, dímero do McapSat02 e origem em elementos transponíveis |
-| `anotacao/numt/` | sequências de origem mitocondrial no genoma nuclear |
-| `anotacao/egapx/` | execução e configuração do EGAPx |
-| `anotacao/funcional/` | InterProScan 6 e escolha da isoforma mais longa |
-| `anotacao/gen_windows_spearman.sh` | densidade gênica e satélite em janelas, correlação de Spearman |
-| `telomeros_rdna/` | repetições teloméricas e unidades de rDNA 5S |
-| `mitogenoma/` | recrutamento de leituras, validação, região controle, anotação e GenBank |
-| `contaminacao/` | busca de adaptadores, BLASTN contra o `core_nt` e remoção do contig mitocondrial |
-| `satelites/` | busca de satélites nas leituras HiFi e comparação com um satélite de *M. scutellaris* |
-| `qualidade/` | cobertura e BlobToolKit |
-| `figuras/` | circos, arquitetura dos satélites, mapa do mitogenoma e gráficos da anotação funcional |
-| `portal/` | preparo de dados e do navegador do portal, renomeação das sequências e teste de contigs circulares |
+| `assembly/size_estimation/` | k-mer histogram and GenomeScope2 |
+| `assembly/hifiasm_run9/` | **final contig version**: purge_dups with a satellite filter (`purge_dups_run_v2/filter_sat_paf.py`) and Merqury |
+| `assembly/hic_scaffold/`, `assembly/run_haphic.sh` | Hi-C scaffolding: **HapHiC** (used in the final version); YaHS, ALLHiC and 3D-DNA were tests |
+| `synteny/` | synteny-guided curation (`01_*` to `10_*`), rDNA (`11_*`, `13_*`) and synteny figures (`vs_mquadri_genebased/`) |
+| `annotation/repeats/` | two-pass RepeatModeler/RepeatMasker, TRF, McapSat02 dimer and origin from transposable elements |
+| `annotation/numt/` | sequences of mitochondrial origin in the nuclear genome |
+| `annotation/egapx/` | EGAPx run and configuration |
+| `annotation/functional/` | InterProScan 6 and selection of the longest isoform |
+| `annotation/gen_windows_spearman.sh` | gene and satellite density in windows, Spearman correlation |
+| `telomeres_rdna/` | telomeric repeats and 5S rDNA units |
+| `mitogenome/` | read recruitment, validation, control region, annotation and GenBank |
+| `contamination/` | adapter search, BLASTN against `core_nt` and removal of the mitochondrial contig |
+| `satellites/` | satellite search in the HiFi reads and comparison with an *M. scutellaris* satellite |
+| `quality/` | coverage and BlobToolKit |
+| `figures/` | circos, satellite architecture, mitogenome map and functional annotation charts |
+| `portal/` | data and genome browser preparation for the portal, sequence renaming and test of circular contigs |
 
-Não entraram os geradores das páginas do portal nem os auxiliares de inventário.
+The portal page generators and inventory helpers are not included.

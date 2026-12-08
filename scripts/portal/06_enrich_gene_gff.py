@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # 06_enrich_gene_gff.py
-# Injeta anotacao funcional compacta (product, pfam, interpro, kegg_ko, cog, go_count,
-# signalp, phobius, rep_protein) nas linhas gene/mRNA do GFF EGAPx, para o hovercard do
-# JBrowse. Listas completas (GO/Reactome) NAO entram no GFF (ficam nas TSV p/ ficha do gene).
-# Valores sao percent-encoded para manter o GFF3 valido. Regenera a track de genes.
+# Injects compact functional annotation (product, pfam, interpro, kegg_ko, cog, go_count,
+# signalp, phobius, rep_protein) into the gene/mRNA lines of the EGAPx GFF, for the JBrowse
+# hovercard. Full lists (GO/Reactome) do NOT go into the GFF (they stay in the TSVs for the gene page).
+# Values are percent-encoded to keep the GFF3 valid. Regenerates the gene track.
 import os, re, sys, csv, subprocess
 
-# alguns campos (ex.: reactome_ips) passam de 128 KB; eleva o limite do csv com seguranca
+# some fields (e.g. reactome_ips) exceed 128 KB; raise the csv limit safely
 _m = sys.maxsize
 while True:
     try: csv.field_size_limit(_m); break
@@ -21,16 +21,16 @@ OUTGZ    = f"{JB}/tracks/genes/Mcapixaba_EGAPx_genes.sorted.gff3.gz"
 TMP      = f"{JB}/tracks/genes/_enriched.gff3"
 
 for p in (GENE_GFF, BYGENE):
-    if not os.path.isfile(p): sys.exit(f"NAO ENCONTREI: {p}")
+    if not os.path.isfile(p): sys.exit(f"NOT FOUND: {p}")
 
-def enc(v):  # percent-encode chars reservados do GFF3
+def enc(v):  # percent-encode GFF3 reserved chars
     if v is None: return ""
     for a, b in [("%", "%25"), ("\t", "%09"), (";", "%3B"), ("=", "%3D"),
                  ("&", "%26"), (",", "%2C")]:
         v = v.replace(a, b)
     return v
 
-# ---------- 1. carrega anotacao funcional por gene ----------
+# ---------- 1. load functional annotation per gene ----------
 fn = {}
 with open(BYGENE) as fh:
     r = csv.DictReader(fh, delimiter="\t")
@@ -63,7 +63,7 @@ def gid_of(attr, is_gene):
     m = re.search(r'(?:^|;)ID=gene-([^;]+)', attr) if is_gene else re.search(r'(?:^|;)Parent=gene-([^;]+)', attr)
     return m.group(1) if m else None
 
-# ---------- 2. reescreve o GFF com atributos extras em gene/mRNA ----------
+# ---------- 2. rewrite the GFF with extra attributes on gene/mRNA ----------
 with open(GENE_GFF) as fh, open(TMP, "w") as out:
     for line in fh:
         if line.startswith("#"):
@@ -76,10 +76,10 @@ with open(GENE_GFF) as fh, open(TMP, "w") as out:
             if gid: f[8] = a9 + extra_attrs(gid, "product=" in a9)
         elif typ == "mRNA":
             gid = gid_of(a9, False)
-            if gid: f[8] = a9 + extra_attrs(gid, True)   # mRNA ja tem product
+            if gid: f[8] = a9 + extra_attrs(gid, True)   # mRNA already has product
         out.write("\t".join(f) + "\n")
 
-# ---------- 3. sort + bgzip + tabix (sobrescreve a track) ----------
+# ---------- 3. sort + bgzip + tabix (overwrites the track) ----------
 sorted_gff = TMP.replace("_enriched.gff3", "_enriched.sorted.gff3")
 with open(sorted_gff, "w") as out:
     out.write("##gff-version 3\n")
@@ -90,7 +90,7 @@ subprocess.run(f"tabix -f -p gff {OUTGZ}", shell=True, check=True)
 os.remove(TMP); os.remove(sorted_gff)
 
 n = subprocess.run(f"zcat {OUTGZ} | grep -vc '^#'", shell=True, capture_output=True, text=True).stdout.strip()
-print(f"Track de genes enriquecida: {OUTGZ} ({n} features)")
-print("Exemplo (gene com anotacao):")
+print(f"Enriched gene track: {OUTGZ} ({n} features)")
+print("Example (annotated gene):")
 subprocess.run(f"zcat {OUTGZ} | awk '$3==\"gene\"' | grep -m1 'pfam=' | cut -c1-320", shell=True)
-print("\nConfig.json inalterado (mesmo nome de arquivo). Reinicie o serve.sh e recarregue.")
+print("\nConfig.json unchanged (same file name). Restart serve.sh and reload.")

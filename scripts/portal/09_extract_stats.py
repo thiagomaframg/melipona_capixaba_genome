@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 09_extract_stats.py
-# Extrai as estatisticas que as paginas de conteudo vao mostrar, a partir dos arquivos
-# ja presentes no chapolin. Nada e' transcrito a mao. Escreve data/stats.json + imprime resumo.
+# Extracts the statistics shown on the content pages from the files already present
+# on the server. Nothing is transcribed by hand. Writes data/stats.json + prints a summary.
 import os, re, sys, csv, json, gzip, glob
 from collections import defaultdict, Counter
 
@@ -44,7 +44,7 @@ stats["assembly"] = {
 }
 print(f"[assembly] {stats['assembly']['total_bp']:,} bp, {len(chr_sizes)} Chr, {len(unplaced)} unplaced, N50 {stats['assembly']['scaffold_n50']:,}")
 
-# ---------- 2. BUSCO (genoma e proteina) ----------
+# ---------- 2. BUSCO (genome and protein) ----------
 busco = []
 for ss in glob.glob(f"{PROJ}/**/short_summary*.txt", recursive=True):
     txt = open(ss).read()
@@ -56,7 +56,7 @@ for ss in glob.glob(f"{PROJ}/**/short_summary*.txt", recursive=True):
 stats["busco"] = busco
 for b in busco: print(f"[busco:{b['mode']}] C={b['C']} S={b['S']} D={b['D']} F={b['F']} M={b['M']} n={b['n']}")
 
-# ---------- 3. anotacao / funcional ----------
+# ---------- 3. annotation / functional ----------
 genes_per_chr = Counter(); cog = Counter(); pfam = Counter(); go = Counter()
 cov = Counter(); total_coding = 0
 with open(BYGENE) as fh:
@@ -83,7 +83,7 @@ stats["annotation"] = {
     "top_pfam": [{"pfam": k, "n": v} for k, v in pfam.most_common(25)],
     "top_go": [{"go": k, "n": v} for k, v in go.most_common(25)],
 }
-print(f"[annot] coding={total_coding}  cobertura={dict(cov)}")
+print(f"[annot] coding={total_coding}  coverage={dict(cov)}")
 
 # ---------- 4. ncRNAs ----------
 nc = Counter()
@@ -92,7 +92,7 @@ with open(NCRNA) as fh:
 stats["ncrna"] = {"by_type": [{"type": k, "n": v} for k, v in nc.most_common()], "total": sum(nc.values())}
 print(f"[ncrna] {dict(nc)}")
 
-# ---------- 5. cobertura de repeats (merge de intervalos das tracks) ----------
+# ---------- 5. repeat coverage (interval merge of the tracks) ----------
 def merged_bp(gz):
     iv = defaultdict(list)
     with gzip.open(gz, "rt") as fh:
@@ -122,4 +122,4 @@ for key, path in [("McapSat01", f"{JB}/tracks/satellites/Mcapixaba_McapSat01.sor
 stats["repeats"] = rep
 
 json.dump(stats, open(f"{PORTAL}/data/stats.json", "w"), indent=1)
-print(f"\nstats.json escrito em {PORTAL}/data/stats.json")
+print(f"\nstats.json written to {PORTAL}/data/stats.json")

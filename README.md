@@ -133,7 +133,7 @@ class, before and after those two reclassifications, are in
 
 About 46 Mb of the assembly derive from mitochondrial DNA, at roughly 91% identity to the organelle. Most copies are
 long units embedded in McapSat01 arrays, and HiFi reads run without interruption from the mitochondrial sequence into
-the satellites. Scripts: [scripts/anotacao/numt](scripts/anotacao/numt).
+the satellites. Scripts: [scripts/annotation/numt](scripts/annotation/numt).
 
 ### Caveats
 
