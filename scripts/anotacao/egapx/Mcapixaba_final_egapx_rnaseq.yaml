@@ -1,0 +1,10 @@
+genome: /home/thiagomafra/projetos/asf/capixaba/sintenia/vs_mquadri/mcap_final_sorted.fa
+taxid: 596970
+short_reads: /home/thiagomafra/projetos/asf/capixaba/anotacao/egapx/Mcapixaba_final_egapx_rnaseq_short_reads.txt
+busco_lineage: hymenoptera_odb12
+trnascan:
+  enabled: true
+cmsearch:
+  enabled: true
+protein_aligner_name: miniprot
+proteins_best_n_orgs: 10

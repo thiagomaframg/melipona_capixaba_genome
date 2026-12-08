@@ -1,0 +1,30 @@
+# BUSCO version is: 6.0.0 
+# The lineage dataset is: hymenoptera_odb12 (Creation date: 2026-05-22, number of genomes: 78, number of BUSCOs: 5920)
+# Summarized benchmarking in BUSCO notation for file /home/thiagomafra/projetos/asf/capixaba/sintenia/mcap_final.fa
+# BUSCO was run in mode: euk_genome_min
+# Gene predictor used: miniprot
+
+	***** Results: *****
+
+	C:99.6%[S:95.8%,D:3.8%],F:0.0%,M:0.4%,n:5920,E:3.8%	   
+	5894	Complete BUSCOs (C)	(of which 225 contain internal stop codons)		   
+	5671	Complete and single-copy BUSCOs (S)	   
+	223	Complete and duplicated BUSCOs (D)	   
+	2	Fragmented BUSCOs (F)			   
+	24	Missing BUSCOs (M)			   
+	5920	Total BUSCO groups searched		   
+
+Assembly Statistics:
+	2084	Number of scaffolds
+	2451	Number of contigs
+	1367608389	Total length
+	0.003%	Percent gaps
+	1 Mbp	Scaffold N50
+	1 Mbp	Contigs N50
+
+
+Dependencies and versions:
+	hmmsearch: 3.4
+	bbtools: None
+	miniprot_index: 0.18-r281
+	miniprot_align: 0.18-r281

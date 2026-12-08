@@ -1,0 +1,17 @@
+# BUSCO version is: 6.0.0 
+# The lineage dataset is: hymenoptera_odb12 (Creation date: 2026-05-22, number of genomes: 78, number of BUSCOs: 5920)
+# Summarized benchmarking in BUSCO notation for file /home/thiagomafra/projetos/asf/capixaba/anotacao/egapx/out_Mcapixaba_final_egapx_rnaseq/mcap_proteins_longest.faa
+# BUSCO was run in mode: proteins
+
+	***** Results: *****
+
+	C:99.3%[S:95.6%,D:3.7%],F:0.2%,M:0.5%,n:5920	   
+	5881	Complete BUSCOs (C)			   
+	5661	Complete and single-copy BUSCOs (S)	   
+	220	Complete and duplicated BUSCOs (D)	   
+	9	Fragmented BUSCOs (F)			   
+	30	Missing BUSCOs (M)			   
+	5920	Total BUSCO groups searched		   
+
+Dependencies and versions:
+	hmmsearch: 3.4

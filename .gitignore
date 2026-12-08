@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.fa
+*.fasta
+*.fq
+*.fastq
+*.gz
+*.bam
+*.bai
+*.sqn
+*.sbt
