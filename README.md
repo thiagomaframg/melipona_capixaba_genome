@@ -4,7 +4,17 @@ Scripts, figures and summary results for the nuclear genome assembly, repeat ann
 of *Melipona capixaba* (Hymenoptera: Apidae: Meliponini), a threatened stingless bee endemic to the Atlantic Forest of
 Espírito Santo, Brazil.
 
-> **Status:** manuscript in preparation; sequence data are not yet public. NCBI BioProject: **PRJNA1577892**.
+**Manuscript (in preparation):** Extreme satellite DNA content in the genome of the threatened and endemic stingless bee *Melipona capixaba* (Hymenoptera: Apidae) highlights implications for chromosome-level genome assembly
+
+Thiago Mafra Batista<sup>1&#42;</sup> <a href="https://orcid.org/0000-0002-0755-1206">ORCID</a>, Vander Calmon Tosta<sup>2</sup> <a href="https://orcid.org/0000-0003-3069-5221">ORCID</a>, Rafael Rodrigues Ferrari<sup>3</sup>, Gisele Amaro Teixeira<sup>4</sup> <a href="https://orcid.org/0000-0002-7106-5798">ORCID</a>, Fabrício Rodrigues dos Santos<sup>3</sup> <a href="https://orcid.org/0000-0001-9088-1750">ORCID</a>, Gustavo Ferreira Martins<sup>4</sup> <a href="https://orcid.org/0000-0003-0614-8551">ORCID</a>, Denilce Meneses Lopes<sup>4</sup> <a href="https://orcid.org/0000-0001-7209-4411">ORCID</a>
+
+<sup>1</sup> Ministério da Ciência, Tecnologia e Inovação, Instituto Nacional da Mata Atlântica, Santa Teresa, ES, Brazil<br>
+<sup>2</sup> Departamento de Ciências Agrárias e Biológicas, Universidade Federal do Espírito Santo, São Mateus, ES, Brazil<br>
+<sup>3</sup> Departamento de Genética, Ecologia e Evolução, ICB, Universidade Federal de Minas Gerais, Belo Horizonte, MG, Brazil<br>
+<sup>4</sup> Departamento de Biologia Geral, Universidade Federal de Viçosa, Viçosa, MG, Brazil<br>
+<sup>&#42;</sup> Corresponding author
+
+> **Status:** manuscript in preparation; raw reads are not yet public (assembly and annotation are under [Data](#data)). NCBI BioProject: **PRJNA1577892**.
 >
 > **Project page:** https://thiagomaframg.github.io/melipona_capixaba_genome/
 
@@ -26,7 +36,23 @@ All photos: Thiago Mafra Batista.
 **Portal:** under construction, not online yet.
 
 It will provide gene search, assembly and annotation summaries, a genome browser and downloads. Sequence files are not
-stored in this repository.
+listed on this page are in [Downloads](#downloads).
+
+## Downloads
+
+| File | Contents |
+|---|---|
+| [Mcapixaba_CQ947_v3.genome.fa.gz](https://github.com/thiagomaframg/melipona_capixaba_genome/releases/download/v3-data/Mcapixaba_CQ947_v3.genome.fa.gz) (300 MB) | nuclear assembly v3, 2,083 sequences |
+| [genes.gff3.gz](data/annotation/Mcapixaba_CQ947_v3.genes.gff3.gz) | gene annotation |
+| [proteins.faa.gz](data/annotation/Mcapixaba_CQ947_v3.proteins.faa.gz) | proteins, all isoforms (15,896) |
+| [cds.fna.gz](data/annotation/Mcapixaba_CQ947_v3.cds.fna.gz) | coding sequences |
+| [transcripts.fna.gz](data/annotation/Mcapixaba_CQ947_v3.transcripts.fna.gz) | transcripts, including non-coding RNAs |
+| [McapSat_consensus.fa](data/satellites/McapSat_consensus.fa) | McapSat01-2523 and McapSat02-197 consensus sequences |
+| [McapSat02_dimer_395.fa](data/satellites/McapSat02_dimer_395.fa) | 395 bp higher-order unit of McapSat02 |
+| [mitogenome FASTA](data/mitogenome/Mcapixaba_CQ947_mitogenoma_v2.fasta), [GenBank](data/mitogenome/Mcapixaba_CQ947_mitogenoma_v2.gb) | mitogenome, 18,900 bp |
+
+Gene identifiers (`egapxtmp_*`) are provisional and will be replaced by NCBI locus tags. These data belong to a
+manuscript in preparation; please contact the corresponding author before using them in publications.
 
 ## Genome size
 
@@ -148,6 +174,18 @@ region of origin. tRNA genes are omitted from the gene row in B.*
 - RepeatModeler consensus sequences were not curated by hand.
 - The intra-array and NUMT categories apply to the tables and figures; RepeatMasker output files keep the original class.
 - 77% of McapSat01 and 87% of McapSat02 are in unplaced contigs.
+
+## Fluorescence *in situ* hybridization
+
+![FISH with the McapSat01-2523 and McapSat02-197 probes](figures/fish_satellites.png)
+
+*McapSat01-2523 (A–C) and McapSat02-197 (D–F) probes on mitotic chromosomes of* M. capixaba*, with DAPI
+counterstaining. Scale bar = 5 µm.*
+
+![FISH controls](figures/fish_controls.png)
+
+*Controls. (A–C) no probe; (D–F) McapSat01-2523; (G–I) McapSat02-197 with a mixture of labelled and unlabelled probes;
+(j–l) 18S rDNA.*
 
 ## Gene annotation
 
@@ -399,6 +437,7 @@ Personal tax numbers (CPF) and the authentication code are blacked out in the SI
 
 ```
 scripts/     analysis scripts, grouped by step
+data/        annotation, gene sequences, satellite consensus and mitogenome
 docs/        interactive functional annotation page
 results/     BUSCO summaries, repeat table, mitogenome gene table, functional counts
 figures/     figures used on this page
@@ -410,8 +449,7 @@ permits/     collection authorization and genetic heritage registration
 
 They are a record of the analyses run on one shared server, not a packaged pipeline. Paths are hard-coded, some data folder
 and file names are in Portuguese, and the software (conda environments, containers, databases) must be installed separately.
-Sequence files, including the satellite consensus sequences and the repeat library that some scripts read, are not
-stored here. SignalP and Phobius require their own licences.
+Raw reads and the repeat library that some scripts read are not stored here. SignalP and Phobius require their own licences.
 
 ## License
 
