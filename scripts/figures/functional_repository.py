@@ -20,9 +20,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 REPO = Path(__file__).resolve().parents[2]
-E = Path.home() / "projetos/asf/capixaba/anotacao/egapx/out_Mcapixaba_final_egapx_rnaseq"
-IPS = glob.glob(str(E / "functional_annotation/interproscan6/Mcapixaba_go_pathways_out/*.tsv"))[0]
-EGG = glob.glob(str(E / "functional_annotation/eggnog_mapper_run/full_eukaryota/*.emapper.annotations"))[0]
+BASE = Path.home() / "projetos/asf/capixaba"
+E = BASE / "anotacao/egapx_aparada/funcional"  # annotation of the trimmed (final) assembly
+IPS = str(E / "ips/out/mcap_proteins_longest.faa.tsv")
+EGG = str(E / "eggnog/Mcap_aparada_eggnog_eukaryota.emapper.annotations")
+FINAL_PROTEINS = BASE / "versao_final/anotacao/Mcap_v3_final_proteins_longest.faa"
 OBO = Path.home() / "projetos/data/TRINOTATE_DATA_DIR/go-basic.obo"
 KEGG = Path.home() / "projetos/data/kegg_pathway_list.txt"
 PAGES = "https://thiagomaframg.github.io/melipona_capixaba_genome"
@@ -39,7 +41,7 @@ COG = {"J": "Translation, ribosomal structure", "A": "RNA processing and modific
        "H": "Coenzyme metabolism", "I": "Lipid metabolism", "P": "Inorganic ion metabolism",
        "Q": "Secondary metabolites", "R": "General function prediction", "S": "Function unknown"}
 
-reps = {line.split("\t")[1] for line in open(E / "gene2protein_longest.tsv") if not line.startswith("gene_id")}
+reps = {line[1:].split()[0] for line in open(FINAL_PROTEINS) if line.startswith(">")}
 
 ipr, pfam, go = (collections.defaultdict(set) for _ in range(3))
 name, signal, tm = {}, {}, collections.Counter()
@@ -47,7 +49,8 @@ ips_any = set()
 for line in open(IPS):
     f = line.rstrip("\n").split("\t")
     p, db = f[0], f[3]
-    assert p in reps
+    if p not in reps:  # gene model removed from the final annotation (a NUMT)
+        continue
     ips_any.add(p)
     if db == "Pfam":
         pfam[p].add(f[4])

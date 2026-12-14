@@ -7,6 +7,8 @@ names inside those paths are kept as they exist there.
 | Folder | Contents |
 |---|---|
 | `assembly/size_estimation/` | k-mer histogram and GenomeScope2 |
+| `assembly/trim_duplications/` | **final assembly**: read-depth detection, trimming and read check of artificial duplications (01, 02, 04, 11, 12, 14) |
+| `final_version/` | **final assembly (v3)**: nuclear FASTA, AGP, repeats, numbers in the manuscript tables, rDNA, telomeres, Merqury and snail plots; some output names are in Portuguese |
 | `assembly/hifiasm_run9/` | **final contig version**: purge_dups with a satellite filter (`purge_dups_run_v2/filter_sat_paf.py`) and Merqury |
 | `assembly/hic_scaffold/`, `assembly/run_haphic.sh` | Hi-C scaffolding: **HapHiC** (used in the final version); YaHS, ALLHiC and 3D-DNA were tests |
 | `synteny/` | synteny-guided curation (`01_*` to `10_*`), rDNA (`11_*`, `13_*`) and synteny figures (`vs_mquadri_genebased/`) |
@@ -20,7 +22,7 @@ names inside those paths are kept as they exist there.
 | `contamination/` | adapter search, BLASTN against `core_nt` and removal of the mitochondrial contig |
 | `satellites/` | satellite search in the HiFi reads and comparison with an *M. scutellaris* satellite |
 | `quality/` | coverage and BlobToolKit |
-| `figures/` | circos, satellite architecture, mitogenome map and functional annotation charts |
+| `figures/` | circos, satellite architecture, mitogenome map, NUMT units, macrosynteny and functional annotation charts |
 | `portal/` | data and genome browser preparation for the portal, sequence renaming and test of circular contigs |
 
 The portal page generators and inventory helpers are not included.

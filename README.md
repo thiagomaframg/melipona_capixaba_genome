@@ -4,7 +4,9 @@ Scripts, figures and summary results for the nuclear genome assembly, repeat ann
 of *Melipona capixaba* (Hymenoptera: Apidae: Meliponini), a threatened stingless bee endemic to the Atlantic Forest of
 Espírito Santo, Brazil.
 
-> **Status:** manuscript in preparation; sequence data are not yet public.
+> **Status:** manuscript in preparation; sequence data are not yet public. NCBI BioProject: **PRJNA1577892**.
+>
+> **Project page:** https://thiagomaframg.github.io/melipona_capixaba_genome/
 
 ![Melipona capixaba workers at the nest entrance](photos/01_nest_entrance.jpg)
 
@@ -28,8 +30,8 @@ stored in this repository.
 
 ## Genome size
 
-Flow cytometry gives **1.38 pg (about 1.35 Gb)** for the species (Tavares et al. 2010). The assembly (1.37 Gb) is
-about 101% of that value.
+Flow cytometry gives **1.38 pg (about 1.35 Gb)** for the species (Tavares et al. 2010). The assembly (1.36 Gb) is
+100.6% of that value.
 
 > Tavares MG, Carvalho CR, Soares FAF (2010) Genome size variation in *Melipona* species (Hymenoptera: Apidae) and
 > sub-grouping by their DNA content. *Apidologie* 41: 636–642.
@@ -46,22 +48,21 @@ tail that the model does not cover, so the difference is attributed to high-copy
 
 | Metric | Value |
 |---|---|
-| Total length | 1,367,582,448 bp |
-| Pseudochromosomes | 9 (2n = 18), 494.3 Mb (36.1% of the assembly) |
-| Sequences (unplaced) | 2,083 (2,074; 873.3 Mb) |
-| Contigs | 2,450 |
-| Scaffold N50 / L50 | 1.56 Mb / 86 |
-| Contig N50 | 1.15 Mb |
-| Largest sequence | 71.6 Mb |
-| GC | 31.82% |
-| BUSCO, genome (hymenoptera_odb12, n = 5,920) | C 99.6% [S 95.8, D 3.8], F 0.0, M 0.4 |
-| Merqury QV / k-mer completeness (HiFi, k = 18) | 65.4 / 95.7% |
-| Merqury QV / k-mer completeness (HiFi, k = 21, contigs before scaffolding) | 64.2 / 94.6% |
-| CRAQ R-AQI / S-AQI | 91.8 / 99.7 |
-| Repetitive / satellite DNA | 83.54% / 74.69% |
+| Total length | 1,357,425,501 bp |
+| Pseudochromosomes | 9 (2n = 18), 485.3 Mb (35.7% of the assembly) |
+| Sequences (unplaced) | 2,083 (2,074; 872.2 Mb) |
+| Contigs | 2,449 |
+| Scaffold N50 / L50 | 1.54 Mb / 89 |
+| Contig N50 | 1.14 Mb |
+| Largest sequence | 70.5 Mb |
+| GC | 31.76% |
+| BUSCO, genome (hymenoptera_odb12, n = 5,920) | C 99.5% [S 99.1, D 0.4], F 0.0, M 0.4 |
+| Merqury QV / k-mer completeness (HiFi, k = 21) | 64.25 / 94.48% |
+| Repetitive / satellite-array DNA | 84.04% / 75.24% |
 
-A 25,941 bp contig that was the mitochondrial genome was removed from the nuclear assembly. BUSCO, CRAQ and the figures
-were produced before the removal; the contig carries no gene or BUSCO.
+Two corrections were applied after scaffolding. Blocks present twice in the assembly but with the read depth of a single
+copy were trimmed (40 cuts, 10.16 Mb; [scripts/assembly/trim_duplications](scripts/assembly/trim_duplications)), and a
+25,941 bp mitochondrial contig was removed.
 
 <img src="figures/snail_plot.png" alt="Snail plot of the whole assembly" width="420"> <img src="figures/snail_plot_chromosomes.png" alt="Snail plot of the nine pseudochromosomes" width="420">
 
@@ -84,13 +85,13 @@ chromosomes of the reference.
 
 ### Ribosomal DNA and telomeres
 
-- One major 45S rDNA array on Chr02 (1.19 Mb, 73 complete units), collapsed about 4.6-fold according to read depth.
+- One major 45S rDNA array on Chr02 (1.19 Mb, 72 complete units), collapsed about 4.6-fold according to read depth.
 - Two main 5S rDNA clusters, on Chr01 (7 monomers) and Chr03 (11 monomers).
 - Terminal (TTAGG)n arrays at both ends of Chr04 and Chr09 and at one end of Chr05, Chr07 and Chr08.
 
 ## Repeats
 
-**83.54%** of the assembly is repetitive, mostly two satellite DNA families.
+**84.04%** of the assembly is repetitive, mostly two satellite DNA families.
 
 ### Method
 
@@ -105,20 +106,21 @@ chromosomes of the reference.
 
 | Category | Mb | % of assembly |
 |---|---:|---:|
-| Satellite array space | 1,021.43 | 74.69 |
-| — McapSat01 | 707.92 | 51.76 |
-| — McapSat02 | 293.48 | 21.46 |
-| — intra-array structure | 20.10 | 1.47 |
-| Mitochondrial origin (NUMT) | 46.38 | 3.39 |
-| Interspersed repeats | 60.40 | 4.42 |
-| — retroelements | 14.01 | 1.02 |
-| — DNA transposons | 12.58 | 0.92 |
-| — unclassified | 33.80 | 2.47 |
-| Simple repeats and low complexity | 15.15 | 1.11 |
-| **Total repetitive** | **1,142.45** | **83.54** |
+| Satellite array space | 1,021.36 | 75.24 |
+| — McapSat01 | 707.85 | 52.15 |
+| — McapSat02 | 293.41 | 21.62 |
+| — intra-array structure | 20.10 | 1.48 |
+| Mitochondrial origin (NUMT) | 46.32 | 3.41 |
+| Interspersed repeats | 58.97 | 4.34 |
+| — retroelements | 14.08 | 1.04 |
+| — DNA transposons | 12.66 | 0.93 |
+| — unclassified | 32.14 | 2.37 |
+| Simple repeats and low complexity | 13.36 | 0.98 |
+| Other (small RNA and similar) | 0.75 | 0.05 |
+| **Total repetitive** | **1,140.76** | **84.04** |
 
-The categories overlap slightly (about 0.9 Mb), so they add up to a little more than the total. Totals by RepeatMasker
-class, before and after those two reclassifications, are in
+Each base is counted once, with priority McapSat01 > McapSat02 > intra-array > NUMT > other classes. Totals by
+RepeatMasker class, before and after the two reclassifications, are in
 [results/repeats/classes.tsv](results/repeats/classes.tsv).
 
 ### Satellite architecture
@@ -134,6 +136,12 @@ class, before and after those two reclassifications, are in
 About 46 Mb of the assembly derive from mitochondrial DNA, at roughly 91% identity to the organelle. Most copies are
 long units embedded in McapSat01 arrays, and HiFi reads run without interruption from the mitochondrial sequence into
 the satellites. Scripts: [scripts/annotation/numt](scripts/annotation/numt).
+
+![Mitochondrion-derived units embedded in McapSat01 arrays](figures/numt_units.png)
+
+*(A) An interval of Chr01 with McapSat01, McapSat02 and composite NUMT units. (B) One unit: an inverted block followed
+by a direct block, flanked by McapSat01. (C) Mitogenome of CQ947; bands link each nuclear block to its mitochondrial
+region of origin. tRNA genes are omitted from the gene row in B.*
 
 ### Caveats
 
@@ -152,47 +160,46 @@ protein alignments with miniprot, Gnomon, tRNAscan-SE and cmsearch.
 
 | Feature | Count |
 |---|---:|
-| Protein-coding genes | 10,593 |
-| lncRNA genes | 757 |
-| rRNA / tRNA / snRNA / snoRNA genes | 202 / 185 / 164 / 23 |
+| Protein-coding genes | 10,280 |
+| lncRNA genes | 762 |
+| rRNA / tRNA / snRNA / snoRNA genes | 202 / 176 / 167 / 19 |
 | Other ncRNA genes | 1 |
-| **Total genes** | **11,925** |
-| Pseudogenes | 488 |
-| mRNAs of protein-coding genes | 16,371 |
-| Protein-coding genes with two or more mRNAs | 3,188 |
+| **Total genes** | **11,607** |
+| Pseudogenes | 477 |
+| mRNAs of protein-coding genes | 15,896 |
+| Protein-coding genes with two or more mRNAs | 3,092 |
 
 | Structure of protein-coding genes | Value |
 |---|---:|
-| Mean / median gene length | 15,021 / 3,678 bp |
+| Mean / median gene length | 14,966 / 3,668 bp |
 | Mean exons per mRNA | 7.8 |
-| Mean CDS length per mRNA | 1,743 bp |
-| Single-exon genes | 350 |
+| Mean CDS length per mRNA | 1,745 bp |
+| Single-exon genes | 338 |
 
-10,445 protein-coding genes (98.6%) are on the nine pseudochromosomes, and genes are essentially confined to the
-non-satellite compartment of the genome (366 Mb, 28.9 genes/Mb).
+10,172 protein-coding genes (98.95%) are on the nine pseudochromosomes, and genes are essentially confined to the
+non-satellite compartment of the genome (356 Mb, 28.9 genes/Mb). One gene model annotated by EGAPx on Chr06, almost
+entirely mitochondrial-derived sequence, was removed from the final gene set.
 
 BUSCO 6.0.0 on the proteins (longest isoform per gene, hymenoptera_odb12, n = 5,920):
-**C 99.3% [S 95.6, D 3.7], F 0.2, M 0.5**.
+**C 99.4% [S 99.0, D 0.4], F 0.2, M 0.5**.
 
 ### Functional annotation
 
 | Source | Genes | % of protein-coding |
 |---|---:|---:|
-| InterProScan 6.0.0, any signature | 10,336 | 97.6 |
-| — InterPro entry | 9,466 | 89.4 |
-| — Pfam | 9,073 | 85.7 |
-| — GO term | 8,488 | 80.1 |
-| eggNOG-mapper 2.1.12 (eukaryotes), orthologous group | 10,158 | 95.9 |
-| — Pfam | 9,141 | 86.3 |
-| — KEGG orthologue | 6,575 | 62.1 |
-| — GO term | 6,220 | 58.7 |
-| Signal peptide (SignalP 6.0) | 1,270 | 12.0 |
-| Transmembrane helix (Phobius) | 2,875 | 27.1 |
-| **InterProScan or eggNOG** | **10,442** | **98.6** |
+| InterProScan 6.0.0, any signature | 10,022 | 97.5 |
+| — InterPro entry | 9,179 | 89.3 |
+| — Pfam | 8,787 | 85.5 |
+| — GO term | 8,218 | 79.9 |
+| eggNOG-mapper 2.1.12 (eukaryotes), orthologous group | 9,848 | 95.8 |
+| — Pfam | 8,859 | 86.2 |
+| — KEGG orthologue | 6,356 | 61.8 |
+| — GO term | 6,020 | 58.6 |
+| Signal peptide (SignalP 6.0) | 1,235 | 12.0 |
+| Transmembrane helix (Phobius) | 2,803 | 27.3 |
+| **InterProScan or eggNOG** | **10,125** | **98.5** |
 
 ![Functional annotation](figures/functional_overview.png)
-
-*In this figure the Pfam, KEGG and GO bars come from eggNOG-mapper.*
 
 <!-- functional-charts -->
 #### Charts by database
@@ -200,25 +207,25 @@ BUSCO 6.0.0 on the proteins (longest isoform per gene, hymenoptera_odb12, n = 5,
 Click a database to open its chart.
 
 <details>
-<summary><b>InterPro</b>: 9,466 genes (89.4%)</summary>
+<summary><b>InterPro</b>: 9,179 genes (89.3%)</summary>
 
 ![Most frequent InterPro entries](figures/functional/interpro.png)
 
-Top 20 of 11,873 entries.
+Top 20 of 11,871 entries.
 
 </details>
 
 <details>
-<summary><b>Pfam (InterProScan)</b>: 9,073 genes (85.7%)</summary>
+<summary><b>Pfam (InterProScan)</b>: 8,787 genes (85.5%)</summary>
 
 ![Most frequent Pfam domains](figures/functional/pfam.png)
 
-Top 20 of 5,968 domains.
+Top 20 of 5,967 domains.
 
 </details>
 
 <details>
-<summary><b>GO (InterProScan)</b>: 8,488 genes (80.1%)</summary>
+<summary><b>GO (InterProScan)</b>: 8,218 genes (79.9%)</summary>
 
 ![Most frequent GO terms](figures/functional/go.png)
 
@@ -227,7 +234,7 @@ Top 7 per ontology (BP: biological process; MF: molecular function; CC: cellular
 </details>
 
 <details>
-<summary><b>KEGG KO</b>: 6,575 genes (62.1%)</summary>
+<summary><b>KEGG KO</b>: 6,356 genes (61.8%)</summary>
 
 ![Most frequent KEGG pathways](figures/functional/kegg.png)
 
@@ -236,25 +243,25 @@ Top 20 pathways, global and overview maps excluded. Disease maps appear because 
 </details>
 
 <details>
-<summary><b>eggNOG</b>: 10,158 genes (95.9%)</summary>
+<summary><b>eggNOG</b>: 9,848 genes (95.8%)</summary>
 
 ![COG categories (eggNOG)](figures/functional/eggnog_cog.png)
 
-9,354 genes have a COG category; a gene may have more than one.
+9,066 genes have a COG category; a gene may have more than one.
 
 </details>
 
 <details>
-<summary><b>SignalP</b>: 1,270 genes (12.0%)</summary>
+<summary><b>SignalP</b>: 1,235 genes (12.0%)</summary>
 
 ![Signal peptide length (SignalP 6.0)](figures/functional/signalp.png)
 
-792 of the 1,270 proteins have no transmembrane helix (Phobius).
+767 of the 1,235 proteins have no transmembrane helix (Phobius).
 
 </details>
 
 <details>
-<summary><b>Transmembrane helix (Phobius)</b>: 2,875 genes (27.1%)</summary>
+<summary><b>Transmembrane helix (Phobius)</b>: 2,803 genes (27.3%)</summary>
 
 ![Number of transmembrane helices (Phobius)](figures/functional/phobius.png)
 
@@ -268,7 +275,6 @@ Genes with at least one predicted helix.
 ### Caveats
 
 - The EGAPx gene set was not filtered further (for example for transposable-element domains).
-- One gene on Chr06 is almost entirely mitochondrial-derived sequence.
 
 ## Mitogenome
 
@@ -318,6 +324,8 @@ A stop shown as "T" is completed by polyadenylation. The full table, including t
 
 ## Contaminant screening
 
+Run on the assembly before the duplicated blocks were trimmed.
+
 **No adaptor and no external contaminant** were found in what could be tested. The only sequence removed was the
 mitochondrial contig.
 
@@ -340,24 +348,26 @@ to be tested, and NCBI FCS-adaptor and FCS-GX were not run.
 | Hi-C (DpnII) | Illumina NextSeq 2000, 2 × 150 bp | 74.08 Gb | scaffolding |
 | RNA-seq (adult and pupa) | Illumina | | gene annotation |
 
-NCBI accessions will be added when the data are released.
+The data will be available under NCBI BioProject **PRJNA1577892**; run and assembly accessions will be added when the
+data are released.
 
 ## Workflow
 
 1. hifiasm 0.25.0 on the CQ947 HiFi reads: `--telo-m TTAGG --hg-size 1.35g --hom-cov 21`.
-2. purge_dups 1.2.6, ignoring satellite-to-satellite self-alignments.
+2. purge_dups 1.2.6, ignoring satellite-to-satellite self-alignments; after scaffolding, trimming of blocks present
+   twice with single-copy read depth.
 3. Inspector 1.3.1, correcting small-scale errors only.
 4. Hi-C: BWA-MEM2, samblaster, HapHiC 1.0.7; then synteny-guided curation with *M. quadrifasciata*.
 5. Repeats: satellite masking, RepeatModeler 2.0.3, RepeatMasker 4.1.4; TRF; barrnap for rDNA.
 6. Genes: EGAPx 0.5.2.
 7. Function: InterProScan 6.0.0, eggNOG-mapper 2.1.12, SignalP 6.0, Phobius.
-8. Quality: BUSCO 6.0.0, Merqury, CRAQ, read mapping, BlobToolKit; contaminant screening with VecScreen and BLAST.
+8. Quality: BUSCO 6.0.0, Merqury, Inspector, read mapping, BlobToolKit; contaminant screening with VecScreen and BLAST.
 
 [scripts/README.md](scripts/README.md) lists the scripts by step.
 
 <img src="figures/kmer_copy_number.png" alt="Merqury copy-number spectrum" width="520">
 
-*Merqury copy-number spectrum of the purged contigs (k = 21).*
+*Merqury copy-number spectrum of the final assembly (k = 21).*
 
 ![Hi-C contact map](figures/hic_contact_map.png)
 
