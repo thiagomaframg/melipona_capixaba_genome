@@ -189,7 +189,16 @@ distribution. Only public data were used.
 *(A) Percentage of bases matching McapSat01 and McapSat02 in assemblies (A), Illumina reads (S) and long reads
 (L; for M. capixaba, L1 and L2 are HiFi reads of CQ947 and CP743). (B) Reads with the junction between the inverted and
 direct NUMT blocks, in 300 Mb of long reads. (C) Percentage of evaluable borders of mitochondrial segments next to
-satellite. Scripts and tables are in the manuscript supplement.*
+satellite.*
+
+Scripts: [scripts/comparative](scripts/comparative) (`01_satellites_in_reads.py`, `02_numt_long_reads.py`,
+`03_depth_by_class.py`) and the figure scripts in [scripts/figures](scripts/figures) (`fig5_comparison.py`,
+`fig_numt_scutellaris.py`). They read local copies of the public reads and assemblies (accessions in the manuscript
+supplement) and write to a scratch directory set by `WORKDIR`.
+
+Because long reads of the satellite arrays are covered at about 63% of the single-copy depth (14.0x against 22.2x in
+HiFi reads of CQ947, the same in arrays anchored next to single-copy sequence and in unanchored ones), the satellite
+fraction in reads is lower than in the assembly (75.5%); this is a sampling effect, not redundant haplotypes.
 
 ### Caveats
 

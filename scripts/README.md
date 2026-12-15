@@ -14,6 +14,7 @@ names inside those paths are kept as they exist there.
 | `synteny/` | synteny-guided curation (`01_*` to `10_*`), rDNA (`11_*`, `13_*`) and synteny figures (`vs_mquadri_genebased/`) |
 | `annotation/repeats/` | two-pass RepeatModeler/RepeatMasker, TRF, McapSat02 dimer and origin from transposable elements |
 | `annotation/numt/` | sequences of mitochondrial origin in the nuclear genome |
+| `comparative/` | McapSat01/02 and the NUMT unit in reads and assemblies of other *Melipona* (public data), and read depth by sequence class (`01_*` to `03_*`) |
 | `annotation/egapx/` | EGAPx run and configuration |
 | `annotation/functional/` | InterProScan 6 and selection of the longest isoform |
 | `annotation/gen_windows_spearman.sh` | gene and satellite density in windows, Spearman correlation |
@@ -22,7 +23,7 @@ names inside those paths are kept as they exist there.
 | `contamination/` | adapter search, BLASTN against `core_nt` and removal of the mitochondrial contig |
 | `satellites/` | satellite search in the HiFi reads and comparison with an *M. scutellaris* satellite |
 | `quality/` | coverage and BlobToolKit |
-| `figures/` | circos, satellite architecture, mitogenome map, NUMT units, macrosynteny and functional annotation charts |
+| `figures/` | circos, satellite architecture, mitogenome map, NUMT units (also `fig_numt_scutellaris.py`), the cross-species comparison (`fig5_comparison.py`), macrosynteny and functional annotation charts |
 | `portal/` | data and genome browser preparation for the portal, sequence renaming and test of circular contigs |
 
 The portal page generators and inventory helpers are not included.
