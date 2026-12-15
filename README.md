@@ -4,7 +4,7 @@ Scripts, figures and summary results for the nuclear genome assembly, repeat ann
 of *Melipona capixaba* (Hymenoptera: Apidae: Meliponini), a threatened stingless bee endemic to the Atlantic Forest of
 Espírito Santo, Brazil.
 
-**Manuscript (in preparation):** Extreme satellite DNA content in the genome of the threatened and endemic stingless bee *Melipona capixaba* (Hymenoptera: Apidae) highlights implications for chromosome-level genome assembly
+**Manuscript (in preparation):** Satellite DNA amplification and embedded mitochondrial sequence shape the large genome of the endangered stingless bee *Melipona capixaba* (Hymenoptera: Apidae)
 
 Thiago Mafra Batista<sup>1&#42;</sup> <a href="https://orcid.org/0000-0002-0755-1206">ORCID</a>, Vander Calmon Tosta<sup>2</sup> <a href="https://orcid.org/0000-0003-3069-5221">ORCID</a>, Rafael Rodrigues Ferrari<sup>3</sup>, Gisele Amaro Teixeira<sup>4</sup> <a href="https://orcid.org/0000-0002-7106-5798">ORCID</a>, Fabrício Rodrigues dos Santos<sup>3</sup> <a href="https://orcid.org/0000-0001-9088-1750">ORCID</a>, Gustavo Ferreira Martins<sup>4</sup> <a href="https://orcid.org/0000-0003-0614-8551">ORCID</a>, Denilce Meneses Lopes<sup>4</sup> <a href="https://orcid.org/0000-0001-7209-4411">ORCID</a>
 
