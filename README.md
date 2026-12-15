@@ -169,6 +169,28 @@ the satellites. Scripts: [scripts/annotation/numt](scripts/annotation/numt).
 by a direct block, flanked by McapSat01. (C) Mitogenome of CQ947; bands link each nuclear block to its mitochondrial
 region of origin. tRNA genes are omitted from the gene row in B.*
 
+The same composite unit is found in public Oxford Nanopore reads of *M. scutellaris* (SRR31893449), again between
+McapSat arrays:
+
+![Mitochondrion-derived units embedded in McapSat arrays of M. scutellaris](figures/numt_units_scutellaris.png)
+
+*(A) Six reads with the unit between McapSat01 and McapSat02 arrays; reads are oriented so that the inverted block
+(reverse strand) comes first. (B) Coverage of the M. scutellaris mitogenome (NC_026198.1) by mitochondrial segments
+flanked by satellite: reverse-strand segments start at 2.2 kb and forward-strand segments at 7.5 kb, as in M. capixaba.*
+
+### Comparison with other Melipona
+
+McapSat01 and McapSat02 make up 56-59% of the read bases of *M. scutellaris* (also subgenus Michmelia) but less than
+0.1% in public data of *M. quadrifasciata*, *M. bicolor* and *M. fasciculata*; the composite NUMT unit shows the same
+distribution. Only public data were used.
+
+![McapSat satellites and the NUMT unit across Melipona species](figures/satellites_numt_across_melipona.png)
+
+*(A) Percentage of bases matching McapSat01 and McapSat02 in assemblies (A), Illumina reads (S) and long reads
+(L; for M. capixaba, L1 and L2 are HiFi reads of CQ947 and CP743). (B) Reads with the junction between the inverted and
+direct NUMT blocks, in 300 Mb of long reads. (C) Percentage of evaluable borders of mitochondrial segments next to
+satellite. Scripts and tables are in the manuscript supplement.*
+
 ### Caveats
 
 - RepeatModeler consensus sequences were not curated by hand.
