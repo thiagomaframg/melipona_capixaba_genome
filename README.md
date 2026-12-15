@@ -51,7 +51,9 @@ listed on this page are in [Downloads](#downloads).
 | [McapSat02_dimer_395.fa](data/satellites/McapSat02_dimer_395.fa) | 395 bp higher-order unit of McapSat02 |
 | [mitogenome FASTA](data/mitogenome/Mcapixaba_CQ947_mitogenoma_v2.fasta), [GenBank](data/mitogenome/Mcapixaba_CQ947_mitogenoma_v2.gb) | mitogenome, 18,900 bp |
 
-Gene identifiers (`egapxtmp_*`) are provisional and will be replaced by NCBI locus tags. These data belong to a
+Gene identifiers use the NCBI locus tag prefix `ADDM0X` (for example `ADDM0X_003796`), as in the GenBank submission
+(BioProject PRJNA1577892), which is not yet released. The protein identifiers (`gnl|INMA|...`) are provisional
+and will be replaced by GenBank accessions. These data belong to a
 manuscript in preparation; please contact the corresponding author before using them in publications.
 
 ## Genome size
